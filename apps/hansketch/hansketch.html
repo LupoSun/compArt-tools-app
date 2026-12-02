@@ -590,6 +590,13 @@ body::before {
   margin-top: 6px;
   margin-bottom: var(--sp-1);
 }
+.align-actions button,
+#alignSection .selection-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
 .align-actions button {
   padding: 4px 5px;
   border: 1px solid var(--hairline);
@@ -878,12 +885,36 @@ body::before {
   box-shadow: var(--shadow-2);
 }
 
+/* Every floating panel moves by its header; double-click puts it back. */
 .workspace-panel header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: var(--sp-2);
   margin-bottom: var(--sp-2);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.workspace-panel header::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 14px;
+  background: radial-gradient(circle, var(--ink-3) 1.1px, transparent 1.4px) 0 0 / 3px 3.5px;
+  opacity: 0.8;
+}
+.workspace-panel header h2 { margin-right: auto; }
+.workspace-panel.is-dragging { box-shadow: var(--shadow-2), 0 10px 30px rgba(28, 24, 19, 0.18); }
+.workspace-panel.is-dragging header { cursor: grabbing; }
+
+.workspace-panel .panel-subhead {
+  margin: var(--sp-3) 0 4px;
+  color: var(--ink-3);
+  font: 700 10px/1.3 var(--font-ui);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
 }
 
 .workspace-panel .close-workspace-panel {
@@ -1291,11 +1322,15 @@ body::before {
 
 #sliders .dial-toggle-row label { white-space: normal; }
 
+/* Shape Memory and Self-intersection → hole sit side by side in the dial grid
+   cell after Point size, rather than on a row of their own. They wrap only
+   when that cell is too narrow for both. */
 .shape-switches {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0 var(--sp-4);
+  min-width: 0;
 }
 
 #sliders .shape-switches > .dial-row.dial-toggle-row {
@@ -1786,15 +1821,39 @@ canvas {
 .canvas-select-mode { cursor: default; }
 /* The push brush draws its own circle on the canvas. */
 .canvas-push-mode { cursor: none; }
-.tool-glyph { width: 20px; height: 20px; display: block; color: var(--ink); }
-
-.recolor-swatch {
+/* One icon family: a 24-unit grid, 1.6 stroke, round ends, drawn in the
+   button's text colour. Soft forms are solid; hard geometry is outlined with
+   sharp joins; tools are line drawings. Add new icons in the same terms. */
+.tool-glyph {
+  width: 22px;
+  height: 22px;
   display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1.5px solid var(--hairline-strong);
-  box-shadow: inset 0 0 0 1.5px var(--panel);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.tool-glyph .solid { fill: currentColor; }
+.tool-glyph .hard { stroke-linejoin: miter; stroke-linecap: square; }
+.tool-glyph .knob { fill: var(--panel); }
+/* The Recolor bucket's drop shows the colour the next click applies. */
+.tool-glyph .recolor-drop { fill: #0066ff; stroke: var(--ink); stroke-width: 1.2; }
+.icon.icon-active .tool-glyph { color: var(--accent); }
+.reset-icon .tool-glyph { width: 18px; height: 18px; }
+.panel-toggle .tool-glyph { width: 20px; height: 20px; margin: auto; }
+
+.align-glyph {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .canvas-delete-mode {
@@ -2175,7 +2234,6 @@ canvas {
 
 /* Sound FX toggle icon */
 #sfxToggle {
-  font-size: 16px;
   transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 #sfxToggle:active {
@@ -4021,16 +4079,16 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				</div>
 			</div>
 			<div class="title-actions">
-				<span id="resetIcon" class="reset-icon" title="Reset Canvas">🗑️</span>
-				<span id="notifToggle" class="reset-icon" title="Disable tips" style="display:none;">🔔</span>
-				<span id="sfxToggle" class="reset-icon" title="Enable Sound Effects">🔇</span>
+				<span id="resetIcon" class="reset-icon" title="Clear canvas"><svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5.2" y="3.4" width="13.6" height="17.2" rx="1.6"/><path d="M9.6 9.6l4.8 4.8m0-4.8l-4.8 4.8"/></svg></span>
+				<span id="notifToggle" class="reset-icon" title="Disable tips" style="display:none;"><svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.4 16.4V11a5.6 5.6 0 0 1 11.2 0v5.4l1.6 1.6H4.8z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/></svg></span>
+				<span id="sfxToggle" class="reset-icon" title="Enable Sound Effects"><svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.4 9.4h3.2l4.4-3.8v12.8l-4.4-3.8H4.4z"/><path d="M15.6 9.6l4.8 4.8m0-4.8l-4.8 4.8"/></svg></span>
 			</div>
 		</div>
 
 		<!-- Panel Toggle Buttons (iPad only) -->
-		<button class="panel-toggle panel-toggle-left" id="toggleToolbar" aria-label="Toggle Tools Panel">☰</button>
-		<button class="panel-toggle panel-toggle-bottom" id="toggleSliders" aria-label="Toggle Sliders Panel">⚙</button>
-		<button class="panel-toggle panel-toggle-right" id="toggleInspector" aria-label="Toggle Inspector Panel">☷</button>
+		<button class="panel-toggle panel-toggle-left" id="toggleToolbar" aria-label="Toggle Tools Panel"><svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></svg></button>
+		<button class="panel-toggle panel-toggle-bottom" id="toggleSliders" aria-label="Toggle Sliders Panel"><svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/><circle class="knob" cx="9" cy="7" r="1.9"/><circle class="knob" cx="15.5" cy="12" r="1.9"/><circle class="knob" cx="7.5" cy="17" r="1.9"/></svg></button>
+		<button class="panel-toggle panel-toggle-right" id="toggleInspector" aria-label="Toggle Inspector Panel"><svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.2l8.2 4.3-8.2 4.3-8.2-4.3z"/><path d="M3.8 12.6l8.2 4.3 8.2-4.3M3.8 16.4l8.2 4.3 8.2-4.3"/></svg></button>
 
 		<!-- Main Content -->
 		<div class="content">
@@ -4041,30 +4099,44 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 					<h4>Soft Forms</h4>
 					<div class="icon-group">
 						<div class="icon" id="iconPath" data-label="Pen (Q)">
-							<img src="images/pencil.png" alt="Pen Tool" />
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.2 4.2l2.6 2.6-8 8-3.9 1.3 1.3-3.9z"/><path d="M15.2 6.2l2.6 2.6"/><path d="M3.2 20.6c1.9.2 2.6-1.6 3.5-2.6.8-.9 1.5-.9 2.2-1.4"/></svg>
 						</div>
-						<div class="icon" id="iconSoftCircle" data-label="Soft Circle (E)">●</div>
-						<div class="icon" id="iconSoftRect" data-label="Soft Rectangle (T)">■</div>
-						<div class="icon" id="iconSoftTriangle" data-label="Soft Triangle (Y)">▲</div>
-						<div class="icon" id="iconParticle" data-label="Particles (R)">✦</div>
+						<div class="icon" id="iconSoftCircle" data-label="Soft Circle (E)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="solid" cx="12" cy="12" r="7.2"/></svg>
+						</div>
+						<div class="icon" id="iconSoftRect" data-label="Soft Rectangle (T)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="solid" x="5" y="5" width="14" height="14" rx="3.6"/></svg>
+						</div>
+						<div class="icon" id="iconSoftTriangle" data-label="Soft Triangle (Y)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="solid" d="M12 5.2l7.4 12.9H4.6z" stroke-width="2.6"/></svg>
+						</div>
+						<div class="icon" id="iconParticle" data-label="Particles (R)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="solid" stroke="none"><circle cx="6.5" cy="7.5" r="1.9"/><circle cx="14" cy="5.6" r="1.4"/><circle cx="18" cy="11.4" r="2.1"/><circle cx="10.6" cy="12.6" r="1.5"/><circle cx="6.2" cy="17.6" r="1.4"/><circle cx="14.6" cy="18.2" r="1.8"/></g></svg>
+						</div>
 					</div>
 				</div>
 				<div class="toolbar-section" id="hardGeometrySection">
 					<h4>Hard Geometry</h4>
 					<div class="icon-group">
 						<div class="icon" id="iconHardPath" data-label="Hard Pen (Shift+Q)">
-							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l3.5-.8L18.5 7.2a1.8 1.8 0 0 0-2.5-2.5L5 15.7 4 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.8 6.8l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.2 4.2l2.6 2.6-8 8-3.9 1.3 1.3-3.9z"/><path d="M15.2 6.2l2.6 2.6"/><path class="hard" d="M3.2 20.8l2.6-4.6 2.9-.9"/></svg>
 						</div>
-						<div class="icon" id="iconHardCircle" data-label="Hard Circle (Shift+E)">○</div>
-						<div class="icon" id="iconHardRect" data-label="Hard Rectangle (Shift+T)">□</div>
-						<div class="icon" id="iconHardTriangle" data-label="Hard Triangle (Shift+Y)">△</div>
+						<div class="icon" id="iconHardCircle" data-label="Hard Circle (Shift+E)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.2"/></svg>
+						</div>
+						<div class="icon" id="iconHardRect" data-label="Hard Rectangle (Shift+T)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="hard" x="5" y="5" width="14" height="14"/></svg>
+						</div>
+						<div class="icon" id="iconHardTriangle" data-label="Hard Triangle (Shift+Y)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hard" d="M12 4.6l7.8 13.6H4.2z"/></svg>
+						</div>
 					</div>
 				</div>
 				<div class="toolbar-section" id="forceToolsSection">
 					<h4>Force Tools</h4>
 					<div class="icon-group">
 						<div class="icon" id="iconAttractorRepulsor" data-label="Attractor/Repulsor">
-							<img src="images/repulse.png" alt="Attractor/Repulsor" style="opacity: 0.7;" />
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="7.3" cy="12" r="4.6"/><path d="M7.3 9.8v4.4M5.1 12h4.4"/><circle cx="16.7" cy="12" r="4.6"/><path d="M14.5 12h4.4"/></svg>
 						</div>
 					</div>
 				</div>
@@ -4075,28 +4147,31 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 					<h4>Edit Tools</h4>
 					<div class="icon-group">
 						<div class="icon" id="iconSelect" data-label="Select · move, scale, rotate; double-click a point for a corner (V)">
-							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l13 8-6 1.5L9 19z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.2 3.8l11.6 7.4-5.3 1.4-2.7 5.4z"/><path d="M12.6 12.6l4.2 6.4"/></svg>
 						</div>
 						<div class="icon" id="iconDrag" data-label="Drag (A)">
-							<img src="images/gloveIcon.png" alt="Drag Mode" />
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.2 12.6V7a1.5 1.5 0 0 1 3 0v4.4M11.2 11V5.4a1.5 1.5 0 0 1 3 0V11M14.2 11V6.6a1.5 1.5 0 0 1 3 0v5M17.2 11.4V8.8a1.5 1.5 0 0 1 3 0v5.2c0 3.9-2.7 6.6-6.4 6.6h-.9c-2.4 0-3.9-.9-5.2-2.7l-3.1-4.2a1.5 1.5 0 0 1 2.4-1.8l1.2 1.5"/></svg>
 						</div>
 						<div class="icon" id="iconPush" data-label="Push · liquify edges (P) — [ ] brush size">
-							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M8 12h8m-3-3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.6" stroke-dasharray="2.6 2.4"/><path d="M8 12h8m-3-3l3 3-3 3"/></svg>
 						</div>
 						<div class="icon" id="iconFreeze" data-label="Freeze (S)">
-							<img src="images/freeze.png" alt="Freeze Mode" />
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M14.4 4.4 12 6.8 9.6 4.4M19.8 10.3l-3.3-.9.9-3.3M17.4 17.9l-.9-3.3 3.3-.9M9.6 19.6l2.4-2.4 2.4 2.4M4.2 13.7l3.3.9-.9 3.3M6.6 6.1l.9 3.3-3.3.9"/></svg>
 						</div>
 						<div class="icon" id="iconPin" data-label="Pin (D)">
-							<img src="images/pin.png" alt="Pin Mode" />
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 3.6h6.8M10 3.6v5.6l-3.2 3.6h10.4L14 9.2V3.6M12 12.8V21"/></svg>
 						</div>
 						<div id="iconSlice">
 						</div>
 						<button type="button" class="icon" id="iconRecolor" data-label="Recolor (C)" aria-label="Recolor" aria-controls="recolorSection" aria-expanded="false">
-							<span class="recolor-swatch" id="recolorSwatch"></span>
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 11.2l6.6-6.6 7 7-6.2 6.2a2 2 0 0 1-2.8 0l-4.6-4.6a1.4 1.4 0 0 1 0-2z"/><path d="M9.4 6.4L6.6 3.6M4 12.6h13.4"/><path id="recolorSwatch" class="recolor-drop" d="M19.6 14.2s-2.2 2.5-2.2 4a2.2 2.2 0 0 0 4.4 0c0-1.5-2.2-4-2.2-4z"/></svg>
 						</button>
 						<div class="icon" id="iconDelete" data-label="Delete (X)">
-							<img src="images/delete.png" alt="Delete">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.8h15M9.6 6.8V4.4h4.8v2.4M6.6 6.8l.9 12.4a1.6 1.6 0 0 0 1.6 1.4h5.8a1.6 1.6 0 0 0 1.6-1.4l.9-12.4M10.2 10.4v6.6M13.8 10.4v6.6"/></svg>
 						</div>
+						<button type="button" class="icon" id="iconAlign" data-label="Align &amp; arrange" aria-label="Align &amp; arrange" aria-controls="alignSection" aria-expanded="false">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.4 3.6v16.8"/><rect x="7.6" y="5.8" width="12" height="4.4" rx="1.2"/><rect x="7.6" y="13.8" width="7.2" height="4.4" rx="1.2"/></svg>
+						</button>
 					</div>
 				</div>
 
@@ -4105,10 +4180,18 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				<div class="toolbar-section" id="canvasToolsSection">
 					<h4>Canvas</h4>
 					<div class="icon-group">
-						<button type="button" class="icon" id="iconAppearance" data-label="Colour &amp; appearance" aria-label="Colour &amp; appearance" aria-controls="colourSection" aria-expanded="false">🎨</button>
-						<div class="icon" id="iconDiffusion" data-label="High Blob Repel"><img src="images/repel.png" alt="Overlap Guard" /></div>
-						<div class="icon" id="iconUndo" data-label="Undo Last Item">⎌</div>
-						<div class="icon" id="iconGravity" data-label="Gravity (G)">G</div>
+						<button type="button" class="icon" id="iconAppearance" data-label="Colour &amp; appearance" aria-label="Colour &amp; appearance" aria-controls="colourSection" aria-expanded="false">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6c-4.8 0-8.4 3.5-8.4 8.1 0 4.6 3.6 8.7 8 8.7 1.3 0 2-.7 2-1.7 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2c2.6 0 4.1-1.9 4.1-4.3 0-4.2-3.8-6.4-8.4-6.4z"/><g class="solid" stroke="none"><circle cx="7.9" cy="11.2" r="1.25"/><circle cx="10.3" cy="7.4" r="1.25"/><circle cx="14.6" cy="7.4" r="1.25"/><circle cx="17.2" cy="10.6" r="1.25"/></g></svg>
+						</button>
+						<div class="icon" id="iconDiffusion" data-label="High Blob Repel">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6.6" cy="14" r="3.6"/><circle cx="17.4" cy="14" r="3.6"/><path d="M9.4 6.4H4m1.8-1.8L4 6.4l1.8 1.8M14.6 6.4H20m-1.8-1.8L20 6.4l-1.8 1.8"/></svg>
+						</div>
+						<div class="icon" id="iconUndo" data-label="Undo Last Item">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 13.6 4.4 9.4l4.2-4.2"/><path d="M4.6 9.4h9.2a5.4 5.4 0 0 1 0 10.8h-3.2"/></svg>
+						</div>
+						<div class="icon" id="iconGravity" data-label="Gravity (G)">
+							<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.4" r="3"/><path d="M12 11.4v6.8m-3-3 3 3 3-3M5 20.8h14"/></svg>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -4193,26 +4276,6 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 						<button id="selRestoreBtn" title="Restore closed form(s) to their remembered original contour">Restore shape</button>
 						<button type="button" id="selPropertiesBtn" aria-controls="materialSection">Form properties</button>
 					</div>
-					<details class="inspector-disclosure">
-						<summary>Align &amp; arrange</summary>
-						<div class="align-actions" aria-label="Align selected forms">
-							<button id="selAlignLeftBtn" title="Align left edges (to group or canvas)">⊢ Left</button>
-							<button id="selAlignCenterBtn" title="Align horizontal centres (to group or canvas)">⫶ Centre</button>
-							<button id="selAlignRightBtn" title="Align right edges (to group or canvas)">⊣ Right</button>
-							<button id="selAlignTopBtn" title="Align top edges (to group or canvas)">⊤ Top</button>
-							<button id="selAlignMiddleBtn" title="Align vertical middles (to group or canvas)">⋯ Middle</button>
-							<button id="selAlignBottomBtn" title="Align bottom edges (to group or canvas)">⊥ Bottom</button>
-						</div>
-						<div class="selection-actions">
-							<button id="selGridArrangeBtn" style="grid-column: span 2;" title="Arrange 2 or more selected forms evenly in a grid">Arrange in grid</button>
-						</div>
-						<div class="selection-actions" aria-label="Stacking order">
-							<button id="selFrontBtn" title="Bring to front of its layer">To front</button>
-							<button id="selForwardBtn" title="Bring forward">Forward</button>
-							<button id="selBackwardBtn" title="Send backward">Backward</button>
-							<button id="selBackBtn" title="Send to back of its layer">To back</button>
-						</div>
-					</details>
 					<p class="layer-note">Shift-click to add or remove forms · drag to move (hold Alt to suspend Magnet) · corners scale (Alt: from centre) · round handle rotates (Shift: 15°) · arrows nudge · double-click an outline point: corner ↔ smooth.</p>
 				</div>
 
@@ -4281,6 +4344,33 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				<div class="palette-head"><span class="palette-title" id="recolorPaletteName">Palette</span></div>
 				<div class="palette-swatches" id="recolorPaletteSwatches"></div>
 			</div>
+		</section>
+
+		<section class="workspace-panel" id="alignSection" aria-labelledby="alignSectionTitle" hidden>
+			<header><h2 id="alignSectionTitle">Align &amp; arrange</h2><button type="button" class="close-workspace-panel">Close</button></header>
+			<p class="layer-note" id="alignSelectionCount" aria-live="polite">Select forms to align them.</p>
+			<h3 class="panel-subhead">Align</h3>
+			<div class="align-actions" aria-label="Align selected forms">
+				<button type="button" id="selAlignLeftBtn" title="Align left edges"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2v12"/><rect x="5" y="3.5" width="8" height="3" rx=".8"/><rect x="5" y="9.5" width="5" height="3" rx=".8"/></svg><span>Left</span></button>
+				<button type="button" id="selAlignCenterBtn" title="Align horizontal centres"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v12"/><rect x="3.5" y="3.5" width="9" height="3" rx=".8"/><rect x="5" y="9.5" width="6" height="3" rx=".8"/></svg><span>Centre</span></button>
+				<button type="button" id="selAlignRightBtn" title="Align right edges"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 2v12"/><rect x="3" y="3.5" width="8" height="3" rx=".8"/><rect x="6" y="9.5" width="5" height="3" rx=".8"/></svg><span>Right</span></button>
+				<button type="button" id="selAlignTopBtn" title="Align top edges"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3h12"/><rect x="3.5" y="5" width="3" height="8" rx=".8"/><rect x="9.5" y="5" width="3" height="5" rx=".8"/></svg><span>Top</span></button>
+				<button type="button" id="selAlignMiddleBtn" title="Align vertical middles"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h12"/><rect x="3.5" y="3.5" width="3" height="9" rx=".8"/><rect x="9.5" y="5" width="3" height="6" rx=".8"/></svg><span>Middle</span></button>
+				<button type="button" id="selAlignBottomBtn" title="Align bottom edges"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 13h12"/><rect x="3.5" y="3" width="3" height="8" rx=".8"/><rect x="9.5" y="6" width="3" height="5" rx=".8"/></svg><span>Bottom</span></button>
+			</div>
+			<p class="layer-note">One form aligns to the canvas; two or more align to their shared bounds.</p>
+			<h3 class="panel-subhead">Arrange</h3>
+			<div class="selection-actions">
+				<button type="button" id="selGridArrangeBtn" style="grid-column: span 2;" title="Arrange 2 or more selected forms evenly in a grid"><svg class="align-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx=".8"/><rect x="9" y="2.5" width="4.5" height="4.5" rx=".8"/><rect x="2.5" y="9" width="4.5" height="4.5" rx=".8"/><rect x="9" y="9" width="4.5" height="4.5" rx=".8"/></svg><span>Arrange in grid</span></button>
+			</div>
+			<h3 class="panel-subhead">Stacking within the layer</h3>
+			<div class="selection-actions" aria-label="Stacking order">
+				<button type="button" id="selFrontBtn" title="Bring to front of its layer">To front</button>
+				<button type="button" id="selForwardBtn" title="Bring forward">Forward</button>
+				<button type="button" id="selBackwardBtn" title="Send backward">Backward</button>
+				<button type="button" id="selBackBtn" title="Send to back of its layer">To back</button>
+			</div>
+			<p class="layer-note">Select forms with Select (V); Shift-click adds or removes one.</p>
 		</section>
 
 		<section class="workspace-panel" id="colourSection" aria-labelledby="colourSectionTitle" hidden>
@@ -4521,6 +4611,7 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 					</label>
 					<label class="preset-library-field">Category
 						<select id="presetCategory">
+							<option value="arp-inspired" data-library-collection="true" selected>New · Arp-inspired</option>
 							<option value="all">All forms</option>
 							<option value="forms">Forms</option>
 							<option value="arrangements">Arrangements</option>
@@ -5188,14 +5279,25 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 			}
 
 			/* ---------- toast notifications ---------- */
+			// Title-bar toggles swap between two glyphs from the rail's icon family.
+			const TITLE_GLYPHS = {
+				bell: '<path d="M6.4 16.4V11a5.6 5.6 0 0 1 11.2 0v5.4l1.6 1.6H4.8z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0"/>',
+				bellOff: '<path d="M6.4 16.4V11a5.6 5.6 0 0 1 11.2 0v5.4l1.6 1.6H4.8z"/><path d="M10.2 20.4a2 2 0 0 0 3.6 0M4 4l16 16"/>',
+				soundOn: '<path d="M4.4 9.4h3.2l4.4-3.8v12.8l-4.4-3.8H4.4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.7a7.6 7.6 0 0 1 0 10.6"/>',
+				soundOff: '<path d="M4.4 9.4h3.2l4.4-3.8v12.8l-4.4-3.8H4.4z"/><path d="M15.6 9.6l4.8 4.8m0-4.8l-4.8 4.8"/>'
+			};
+			function setTitleGlyph(id, name) {
+				$(id).innerHTML = `<svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${TITLE_GLYPHS[name]}</svg>`;
+			}
+
 			let tipsEnabled = false;
 			$("notifToggle").onclick = () => {
 				tipsEnabled = !tipsEnabled;
-				$("notifToggle").textContent = tipsEnabled ? "🔔" : "🔕";
+				setTitleGlyph("notifToggle", tipsEnabled ? "bell" : "bellOff");
 				$("notifToggle").title = tipsEnabled ? "Disable tips" : "Enable tips";
 			};
 			/* 2 ▸ ensure the bell shows the muted state on first load */
-			$("notifToggle").textContent = "🔕";
+			setTitleGlyph("notifToggle", "bellOff");
 			$("notifToggle").title = "Enable tips";
 
 			/* ═══════════════════════════════════════════════════════════
@@ -5226,7 +5328,7 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 			$("sfxToggle").onclick = () => {
 				sfxEnabled = !sfxEnabled;
 				ensureAudioCtx();
-				$("sfxToggle").textContent = sfxEnabled ? "🔊" : "🔇";
+				setTitleGlyph("sfxToggle", sfxEnabled ? "soundOn" : "soundOff");
 				$("sfxToggle").title = sfxEnabled ? "Disable Sound Effects" : "Enable Sound Effects";
 				$("sfxToggle").classList.toggle("sfx-on", sfxEnabled);
 				if (sfxEnabled) SFX.uiConfirm();
@@ -6435,6 +6537,12 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				toggleActiveIcon($("iconAppearance"), colourOpen);
 				$("selPropertiesBtn").setAttribute("aria-expanded", String(visible === "materialSection"));
 				$("iconRecolor").setAttribute("aria-expanded", String(visible === "recolorSection"));
+				const alignOpen = visible === "alignSection";
+				$("iconAlign").setAttribute("aria-expanded", String(alignOpen));
+				toggleActiveIcon($("iconAlign"), alignOpen);
+				// A moved panel may reopen in a smaller window; keep it reachable.
+				const shown = visible && $(visible);
+				if (shown?.style.left) placePanel(shown, parseFloat(shown.style.left), parseFloat(shown.style.top));
 			}
 
 			function syncContextualPanel(reopen = false) {
@@ -6480,6 +6588,59 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 			for (const panel of workspacePanels) {
 				panel.querySelector(".close-workspace-panel").onclick = () => closeWorkspacePanel(panel);
 			}
+
+			/* Floating panels move by their header. Each panel keeps its own spot
+			   while hidden, is clamped inside the window below the title bar, and
+			   returns to the default place on a header double-click. */
+			const PANEL_MARGIN = 8;
+			function placePanel(panel, left, top) {
+				const host = panel.offsetParent;
+				if (!host || !Number.isFinite(left) || !Number.isFinite(top)) return;
+				const hostRect = host.getBoundingClientRect();
+				const width = Math.min(host.clientWidth, innerWidth - hostRect.left);
+				const height = Math.min(host.clientHeight, innerHeight - hostRect.top);
+				const titleBottom = document.querySelector(".title-bar")?.getBoundingClientRect().bottom ?? hostRect.top;
+				const minTop = Math.max(PANEL_MARGIN, titleBottom - hostRect.top + 4);
+				const maxLeft = Math.max(PANEL_MARGIN, width - panel.offsetWidth - PANEL_MARGIN);
+				const maxTop = Math.max(minTop, height - panel.offsetHeight - PANEL_MARGIN);
+				panel.style.left = `${Math.round(Math.min(maxLeft, Math.max(PANEL_MARGIN, left)))}px`;
+				panel.style.top = `${Math.round(Math.min(maxTop, Math.max(minTop, top)))}px`;
+				panel.style.right = "auto";
+			}
+
+			function makePanelDraggable(panel) {
+				const handle = panel.querySelector("header");
+				let drag = null;
+				handle.addEventListener("pointerdown", event => {
+					if (!event.isPrimary || event.button !== 0) return;
+					if (event.target.closest("button, a, input, select, textarea")) return;
+					event.preventDefault();
+					drag = { id: event.pointerId, dx: event.clientX - panel.offsetLeft, dy: event.clientY - panel.offsetTop };
+					handle.setPointerCapture(event.pointerId);
+					panel.classList.add("is-dragging");
+				});
+				handle.addEventListener("pointermove", event => {
+					if (drag?.id === event.pointerId) placePanel(panel, event.clientX - drag.dx, event.clientY - drag.dy);
+				});
+				const endDrag = event => {
+					if (drag?.id !== event.pointerId) return;
+					drag = null;
+					panel.classList.remove("is-dragging");
+				};
+				handle.addEventListener("pointerup", endDrag);
+				handle.addEventListener("pointercancel", endDrag);
+				handle.addEventListener("dblclick", event => {
+					if (event.target.closest("button")) return;
+					panel.style.left = panel.style.top = panel.style.right = "";
+				});
+			}
+			workspacePanels.forEach(makePanelDraggable);
+			window.addEventListener("resize", () => {
+				for (const panel of workspacePanels) {
+					if (!panel.hidden && panel.style.left) placePanel(panel, parseFloat(panel.style.left), parseFloat(panel.style.top));
+				}
+			});
+
 			$("natureLabBtn").onclick = () => openWorkspacePanel("natureSection", $("studioButton"));
 
 
@@ -6639,7 +6800,8 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 
 			function presetCardMatches(card, query, category) {
 				const title = `${card.dataset.presetTitle || ""} ${card.dataset.presetDescription || ""}`.toLowerCase();
-				return (!query || title.includes(query)) && (category === "all" || card.dataset.presetCategory === category);
+				return (!query || title.includes(query)) && (category === "all"
+					|| card.dataset.presetCategory === category || card.dataset.presetCollection === category);
 			}
 
 			function createCustomPresetCard(item) {
@@ -6795,6 +6957,7 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				card.dataset.shapePreset = "true";
 				card.dataset.presetId = entry.id;
 				card.dataset.presetCategory = entry.category;
+				if (typeof entry.collection === "string") card.dataset.presetCollection = entry.collection;
 				card.dataset.presetTitle = entry.name;
 				card.dataset.presetDescription = entry.note || "";
 				card.tabIndex = 0;
@@ -6807,7 +6970,8 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				card.appendChild(art);
 				const badge = document.createElement("span");
 				badge.className = "preset-card-badge";
-				badge.textContent = entry.category === "organic" ? "Organic" : "Geometric";
+				badge.textContent = entry.collection === "arp-inspired" ? "New"
+					: entry.category === "organic" ? "Organic" : "Geometric";
 				card.appendChild(badge);
 				const caption = document.createElement("figcaption");
 				caption.textContent = entry.name;
@@ -6859,15 +7023,26 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				for (const item of customPresetLibrary) gallery.insertBefore(createCustomPresetCard(item), empty);
 				const query = ($("presetSearch")?.value || "").trim().toLowerCase();
 				const category = $("presetCategory")?.value || "all";
+				// The gallery opens on the newest library collection. Its cards arrive
+				// with the manifest; if the library cannot load, show everything else.
+				const collectionOption = $("presetCategory")?.selectedOptions[0]?.dataset.libraryCollection === "true";
+				const libraryPending = shapeLibraryManifest === null;
+				if (collectionOption && !libraryPending && !shapeLibraryManifest.some(entry => entry.collection === category)) {
+					$("presetCategory").value = "all";
+					renderPresetLibrary();
+					return;
+				}
 				let visible = 0;
 				gallery.querySelectorAll(".preset-card").forEach(card => {
 					const matches = presetCardMatches(card, query, category);
 					card.classList.toggle("is-hidden", !matches);
 					if (matches) visible++;
 				});
-				if (empty) empty.classList.toggle("is-visible", visible === 0);
+				const loading = collectionOption && libraryPending && visible === 0;
+				if (empty) empty.classList.toggle("is-visible", visible === 0 && !loading);
 				const status = $("presetLibraryStatus");
-				if (status) status.textContent = `${visible} preset${visible === 1 ? "" : "s"} available${customPresetLibrary.length ? ` · ${customPresetLibrary.length} saved locally` : ""}`;
+				if (status) status.textContent = loading ? "Loading the shape library…"
+					: `${visible} preset${visible === 1 ? "" : "s"} available${customPresetLibrary.length ? ` · ${customPresetLibrary.length} saved locally` : ""}`;
 			}
 
 			function saveCurrentAsPreset() {
@@ -9624,6 +9799,13 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				syncContextualPanel(reopenProperties && selectMode && count > 0);
 				$("selPropertiesBtn").disabled = !count;
 				$("selectionCount").textContent = count ? `${count} form${count === 1 ? "" : "s"} selected` : "No forms selected.";
+				$("alignSelectionCount").textContent = count === 1 ? "1 form selected · aligns to the canvas."
+					: count ? `${count} forms selected · align to their shared bounds.` : "Select forms to align them.";
+				if (!selectMode && workspacePanelId === "alignSection") {
+					workspacePanelId = null;
+					workspacePanelOpener = null;
+					renderWorkspacePanels();
+				}
 				for (const id of ["selDuplicateBtn", "selDeleteBtn", "selRestoreBtn", "selFrontBtn", "selForwardBtn", "selBackwardBtn", "selBackBtn", "selNoneBtn", "selAlignLeftBtn", "selAlignCenterBtn", "selAlignRightBtn", "selAlignTopBtn", "selAlignMiddleBtn", "selAlignBottomBtn"]) {
 					if ($(id)) $(id).disabled = !count;
 				}
@@ -10971,7 +11153,7 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 				const hex = colorInput.value;
 				$("paletteDrawColor").value = hex;
 				$("recolorPicker").value = hex;
-				$("recolorSwatch").style.background = hex;
+				$("recolorSwatch").style.fill = hex;
 				for (const strip of drawingPaletteStrips) {
 					for (const swatch of strip.children) {
 						const active = swatch.title === hex;
@@ -11369,6 +11551,16 @@ body.filmstrip-unlocked .filmstrip-panel.panel-hidden::before {
 			$("iconRecolor").onclick = toggleRecolorTool;
 			$("iconSelect").onclick = function() {
 				setEditTool("select");
+			};
+			// Align & arrange acts on a selection, so opening it also turns Select on.
+			// It closes again when another tool ends Select (refreshSelectionPanel).
+			$("iconAlign").onclick = () => {
+				if (workspacePanelId === "alignSection") {
+					closeWorkspacePanel($("alignSection"));
+					return;
+				}
+				if (!selectMode) setEditTool("select");
+				openWorkspacePanel("alignSection", $("iconAlign"));
 			};
 			$("selAllBtn").onclick = selectAllForms;
 			$("selNoneBtn").onclick = () => setSelection(null);
@@ -19207,7 +19399,7 @@ window.addEventListener("keydown", (e) => {
 				/* 4 ─ Edit Tools */
 				{
 					el: "#editToolsSection",
-					text: "Edit items on the canvas: Select (move, scale, rotate, duplicate), Drag, Push (liquify an edge), Freeze, Pin, Recolor, or Delete. Only one edit mode can be active at a time."
+					text: "Edit items on the canvas: Select (move, scale, rotate, duplicate), Drag, Push (liquify an edge), Freeze, Pin, Recolor, or Delete. Align & arrange opens a floating panel for aligning, stacking and gridding selected forms. Only one edit mode can be active at a time."
 				},
 
 				/* 5 ─ Pen settings */
@@ -20542,7 +20734,7 @@ window.addEventListener("keydown", (e) => {
 				if (tgt instanceof Element) {
 					if (tgt.isContentEditable || tgt.closest("textarea, select")) return;
 					if (tgt.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|color)$/i.test(tgt.type)) return;
-					if (tgt.closest(".dialog-backdrop, .title-menu, .workspace-panel :is(button, summary, input[type='checkbox'], input[type='color']), #iconAppearance, #iconRecolor, #selPropertiesBtn, #sliders input[type='checkbox'], #sliders summary")) return;
+					if (tgt.closest(".dialog-backdrop, .title-menu, .workspace-panel :is(button, summary, input[type='checkbox'], input[type='color']), #iconAppearance, #iconRecolor, #iconAlign, #selPropertiesBtn, #sliders input[type='checkbox'], #sliders summary")) return;
 				}
 				e.preventDefault(); // no page scroll, and no click on a focused panel button
 				if (tgt instanceof HTMLElement && tgt !== document.body) tgt.blur();

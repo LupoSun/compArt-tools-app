@@ -69,6 +69,7 @@
       "id": "arp-torus-cloud",
       "name": "Arp Biomorphic Ring",
       "category": "organic",
+      "collection": "arp-inspired",
       "note": "Asymmetric Arp-inspired wood-relief contour with an eccentric interior opening.",
       "file": "arp-torus-cloud.json"
     },
@@ -76,6 +77,7 @@
       "id": "arp-constellation-twin",
       "name": "Constellation Lobe",
       "category": "organic",
+      "collection": "arp-inspired",
       "note": "Twin-waisted biomorphic relief cutout inspired by Arp constellations.",
       "file": "arp-constellation-twin.json"
     },
@@ -83,6 +85,7 @@
       "id": "arp-navel-amphora",
       "name": "Organic Amphora",
       "category": "organic",
+      "collection": "arp-inspired",
       "note": "Tall balanced torso-like Arp silhouette with gentle counter-curve.",
       "file": "arp-navel-amphora.json"
     },
@@ -90,6 +93,7 @@
       "id": "arp-trefoil-relief",
       "name": "Relief Trefoil",
       "category": "organic",
+      "collection": "arp-inspired",
       "note": "Three-lobed organic relief form with smooth convex swells and deep bays.",
       "file": "arp-trefoil-relief.json"
     }

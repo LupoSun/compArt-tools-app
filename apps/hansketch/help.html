@@ -259,7 +259,8 @@
       <h2>Edit Tools</h2>
       <ul>
         <li><strong>Select (V)</strong> – click a form to select it, <kbd>Shift</kbd>-click to toggle forms, or <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> for all visible unlocked forms. Drag moves (hold <kbd>Alt</kbd> to suspend <strong>Magnet</strong> snapping); corners scale (<kbd>Alt</kbd>: from centre); the round handle rotates (<kbd>Shift</kbd>: 15° steps). Double-click an outline point to switch between a sharp corner and a smooth point.</li>
-        <li><strong>Selection</strong> offers Duplicate, Delete and Restore shape. Open <strong>Align &amp; arrange</strong> for alignment relative to the selection or canvas, stacking order within a layer, and placing two or more selected forms in a grid.</li>
+        <li><strong>Selection</strong> in the Inspector offers Duplicate, Delete and Restore shape.</li>
+        <li><strong>Align &amp; arrange</strong> – the last button under Edit Tools. It turns Select on and opens a floating panel. One selected form aligns to the canvas; two or more align to their shared bounds. The panel also sets stacking order within a layer and places two or more selected forms in a grid.</li>
         <li><strong>Drag (A)</strong> – pull individual points on soft forms or reposition Hard Geometry guides.</li>
         <li><strong>Push (P)</strong> – a soft liquify brush (<kbd>[</kbd> and <kbd>]</kbd> resize). The pushed outline becomes the form's remembered shape.</li>
         <li><strong>Freeze (S)</strong> – lock physics in a form (dashed rendering) without changing opacity.</li>
@@ -269,6 +270,7 @@
         <li><strong>Delete (X)</strong> – click a line, particle, blob or guide, or drag a lasso around several.</li>
       </ul>
       <p>Only one edit mode may be active at a time. Expand <strong>History</strong> in the Inspector to review and rewind recent steps.</p>
+      <p>Floating panels (Pen settings, Recolor, Align &amp; arrange, Form properties, Colour &amp; appearance, Nature Lab and recording) move by their title bar. Each keeps its place while closed. Double-click the title bar to return a panel to its usual spot.</p>
     </section>
 
     <section id="shape">
@@ -278,13 +280,13 @@
         <li><strong>Color</strong> – sets stroke/fill color.</li>
         <li><strong>Draw size</strong> – sets the base point radius for new marks. The global Point size dial also scales points in shapes already on the canvas.</li>
         <li><strong>Smoothing</strong> – how much hand tremor is smoothed from a Pen stroke on release (0% keeps every detail).</li>
-        <li><strong>Colour &amp; appearance (🎨)</strong> – set drawing and paper colours or load a <code>hansketch.color</code> palette. The palette also supplies swatches for relief shadows.</li>
+        <li><strong>Colour &amp; appearance</strong> (palette button under Canvas) – set drawing and paper colours or load a <code>hansketch.color</code> palette. The palette also supplies swatches for relief shadows.</li>
       </ul>
     </section>
 
     <section id="presets">
       <h2>Preset Library</h2>
-      <p>Open <strong>Presets</strong> in the title bar to insert a starting study onto the active layer. Filter by name or category (<em>Forms</em>, <em>Arrangements</em>, <em>Characters</em>, <em>Gesture</em>, <em>Topology</em>, <em>Organic</em>, <em>Geometric</em>, or <em>Saved by me</em>). Organic presets include biomorphic relief silhouettes inspired by Hans Arp alongside geometric solids, fitted cleanly without resetting your physics dials.</p>
+      <p>Open <strong>Presets</strong> in the title bar to insert a starting study onto the active layer. The library opens on the newest collection, <em>New · Arp-inspired</em>: four biomorphic relief silhouettes inspired by Hans Arp. Filter by name or switch the category to <em>All forms</em>, <em>Forms</em>, <em>Arrangements</em>, <em>Characters</em>, <em>Gesture</em>, <em>Topology</em>, <em>Organic</em>, <em>Geometric</em>, or <em>Saved by me</em>. Library shapes are fitted cleanly without resetting your physics dials.</p>
       <p><strong>Save current</strong> stores the scene locally in this browser; cards can be removed individually or cleared together.</p>
     </section>
 
@@ -313,9 +315,9 @@
       <h2>Canvas &amp; View Controls</h2>
       <ul>
         <li><strong>View Bar (top-left of sheet)</strong> – <strong>−</strong>, zoom %, <strong>+</strong>, <strong>Fit (<kbd>0</kbd>)</strong>, <strong>Pan</strong> (middle-drag or iPad pinch), <strong>Grid (<kbd>Cmd/Ctrl</kbd>+<kbd>'</kbd>)</strong>, and <strong>Magnet (<kbd>M</kbd>)</strong> to snap dragged selections to the grid, sheet center axes, and sibling forms.</li>
-        <li><strong>Colour &amp; appearance (🎨)</strong> opens drawing and paper colours and the palette. <strong>Form style</strong> controls fill, outline and traveling segments with a live preview. <strong>Canvas &amp; paper</strong> holds the grid and paper dimensions. Use <strong>Apply size</strong> to resize the canvas. <strong>File → Canvas settings…</strong> opens the same section.</li>
+        <li><strong>Colour &amp; appearance</strong> (palette button) opens drawing and paper colours and the palette. <strong>Form style</strong> controls fill, outline and traveling segments with a live preview. <strong>Canvas &amp; paper</strong> holds the grid and paper dimensions. Use <strong>Apply size</strong> to resize the canvas. <strong>File → Canvas settings…</strong> opens the same section.</li>
         <li><strong>Edit → Reset Settings</strong> – resets physics, drawing, and appearance dials while preserving artwork, layers, palette, and paper size.</li>
-        <li><strong>Clear Canvas (🗑️)</strong> – clears the scene after confirmation.</li>
+        <li><strong>Clear canvas</strong> (sheet button, top right) – clears the scene after confirmation.</li>
         <li><strong>Studio → Binding Studio</strong> – pair extracted silhouettes with motion clips.</li>
       </ul>
     </section>
