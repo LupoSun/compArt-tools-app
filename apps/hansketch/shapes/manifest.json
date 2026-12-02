@@ -64,6 +64,34 @@
       "category": "geometric",
       "note": "Flat base rising into a half-round head.",
       "file": "arch.json"
+    },
+    {
+      "id": "arp-torus-cloud",
+      "name": "Arp Biomorphic Ring",
+      "category": "organic",
+      "note": "Asymmetric Arp-inspired wood-relief contour with an eccentric interior opening.",
+      "file": "arp-torus-cloud.json"
+    },
+    {
+      "id": "arp-constellation-twin",
+      "name": "Constellation Lobe",
+      "category": "organic",
+      "note": "Twin-waisted biomorphic relief cutout inspired by Arp constellations.",
+      "file": "arp-constellation-twin.json"
+    },
+    {
+      "id": "arp-navel-amphora",
+      "name": "Organic Amphora",
+      "category": "organic",
+      "note": "Tall balanced torso-like Arp silhouette with gentle counter-curve.",
+      "file": "arp-navel-amphora.json"
+    },
+    {
+      "id": "arp-trefoil-relief",
+      "name": "Relief Trefoil",
+      "category": "organic",
+      "note": "Three-lobed organic relief form with smooth convex swells and deep bays.",
+      "file": "arp-trefoil-relief.json"
     }
   ]
 }

@@ -190,8 +190,6 @@
   </style>
 </head>
 <body>
-<p style="padding:16px;text-align:center"><a href="handbook.html">New: HanSketch handbook (Deutsch): opacity, zoom, animation and Nature Lab</a></p>
-<p style="padding:0 16px 16px;text-align:center"><a href="updates/2026-11-release.html">November update: 18 illustrated features and the JPG/PDF shadow repair</a></p>
   <aside>
     <h1>HanSketch Help</h1>
     <nav>
@@ -201,16 +199,18 @@
           <ul>
             <li><a href="#draw">Draw Tools</a></li>
             <li><a href="#edit">Edit Tools</a></li>
-            <li><a href="#shape">Shape Settings</a></li>
+            <li><a href="#shape">Pen settings and colour</a></li>
             <li><a href="#presets">Preset Library</a></li>
-            <li><a href="#sliders">Physics Dials</a></li>
-            <li><a href="#canvas">Canvas Controls</a></li>
+            <li><a href="#sliders">Physics Dials &amp; Environment</a></li>
+            <li><a href="#canvas">Canvas &amp; View Controls</a></li>
           </ul>
         </li>
-        <li><a href="#layers">Layers</a></li>
+        <li><a href="#nature">Nature Lab &amp; Case Studies</a></li>
+        <li><a href="#layers">Layers &amp; History</a></li>
         <li><a href="#shadow">Relief Shadow</a></li>
         <li><a href="#chance">Laws of Chance</a></li>
-        <li><a href="#requirements">System Requirements</a></li>
+        <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
+        <li><a href="#requirements">System Requirements</a></li>
         <li><a href="#file">File &amp; Export</a></li>
         <li><a href="#troubleshooting">Troubleshooting</a></li>
       </ul>
@@ -218,28 +218,39 @@
     <a href="hansketch.html" class="back-link">← Back to App</a>
   </aside>
   <main>
+    <p style="padding:10px 14px;background:var(--panel-2);border-radius:var(--r-sm);border:1px solid var(--hairline);">
+      <strong>Guides:</strong> <a href="handbook.html">Deutsches Handbuch (inkl. PDF/HTML-Download)</a> · <a href="case-studies.html">Case Studies &amp; Force Combinations (DE / EN)</a> · <a href="updates/index.html">Updates &amp; release notes</a>
+    </p>
+
     <section id="intro">
       <h2>Overview</h2>
-      <p>HanSketch is a WebGL-based canvas for creating physics-driven paths, circles, particles, and extracted-shape bindings. Draw forms, tune the motion, then export to SVG, JPG, TIFF, PDF, or animation.</p>
+      <p>HanSketch is a WebGL-based canvas for creating physics-driven paths, circles, particles, and extracted-shape bindings. Draw forms, tune forces and materials, arrange multi-layer reliefs, then export to SVG, JPG, TIFF, PDF, or video.</p>
     </section>
 
     <section id="interface">
       <h2>Interface</h2>
       <ul>
-        <li><strong>Tool rail (left)</strong> – actions: Pen, Circle, Rectangle, Triangle, Particles, attractor/repulsor, and the editing tools.</li>
-        <li><strong>Canvas stage (center)</strong> – the artboard scales to the available viewport while preserving its internal pixel dimensions.</li>
-        <li><strong>Physics dials (bottom)</strong> – visible Form and Motion controls, with Blob Size, Spacing, and Bounce in Advanced.</li>
-        <li><strong>Inspector (right)</strong> – the current selection, colour, size and smoothing, palettes, layers, relief shadow, topology, and Shape + Motion Binding Studio.</li>
+        <li><strong>Tool rail (left)</strong> – Soft Forms (Pen, Circle, Rectangle, Triangle, Particles), Hard Geometry barriers (including Hard Pen), Force Tools (attractor/repulsor), Edit Tools, and Canvas actions.</li>
+        <li><strong>Canvas stage (center)</strong> – the artboard scales cleanly while keeping print dimensions and provides quick View Bar controls (<code>−</code>, Zoom %, <code>+</code>, <code>Fit</code>, <code>Pan</code>, <code>Grid</code>, and <code>Magnet</code>).</li>
+        <li><strong>Physics bar (bottom)</strong> – <strong>Shape</strong> includes Point size. <strong>Motion</strong> includes Repulsion. Open <strong>Environment</strong> for gravity and wind.</li>
+        <li><strong>Inspector (right)</strong> – Layers and relief shadows, Selection actions, and History.</li>
+        <li><strong>Studio menu</strong> – opens Nature Lab, Binding Studio, and Laws of Chance. Use <strong>Export → Record animation…</strong> to open recording controls beside the canvas.</li>
       </ul>
     </section>
 
     <section id="draw">
       <h2>Draw Tools</h2>
+      <h3>Soft Forms (exported artwork)</h3>
       <ul>
-        <li><strong>Pen</strong> – click-drag to draw. Release near the starting point and HanSketch closes the stroke into a blob; release elsewhere and it remains an open curve. The endpoint detection is intentionally forgiving and scales with the canvas. Strokes are smoothed when you lift the pen; set how much under <strong>Smoothing</strong> in Shape Settings.</li>
-        <li><strong>Circle</strong> – draw a repulsion circle. Drag sets radius; blobs avoid inside. Wrap blobs around circles to create controlled shapes.</li>
-        <li><strong>Rectangle</strong> – drag to size a rectangle. Corners are pinned so the shape holds its geometry while its edges still breathe, and they are drawn as real, sharp corners.</li>
-        <li><strong>Triangle</strong> – drag to size an isosceles triangle, apex centred on the top edge. Corners are pinned and sharp, as with the rectangle.</li>
+        <li><strong>Pen (Q)</strong> – click-drag to draw. A tap drops one particle. Returning near the start closes a blob. <strong>Smoothing</strong> in the floating Pen settings controls how much the stroke is smoothed on release.</li>
+        <li><strong>Soft Circle (E)</strong> – drag to draw an unpinned circular contour that stays round while responding naturally to Gravity and other forces.</li>
+        <li><strong>Soft Rectangle (T) / Triangle (Y)</strong> – drag to create freely moving shapes with flexible edges and sharp corners. Point spacing adapts to Point size, as with Soft Circle. Use Pin to anchor a point.</li>
+        <li><strong>Particles (R)</strong> – hold to emit loose droplets. Particles begin with light air resistance (<code>0.4</code> unless overridden under Pen settings → New form properties) so <strong>Wind</strong> moves them right away, and draw strictly in layer order across WebGL and exports.</li>
+      </ul>
+      <h3>Hard Geometry (solid molding guides, never exported)</h3>
+      <ul>
+        <li><strong>Hard Pen (Shift+Q)</strong> – draw custom rigid open barriers directly onto the canvas.</li>
+        <li><strong>Hard Circle (Shift+E) / Rectangle (Shift+T) / Triangle (Shift+Y)</strong> – fixed non-overlapping obstacles. Living soft forms deflect and slide smoothly around their boundaries without passing through. Use <strong>Drag</strong> to move or <strong>Delete</strong> to remove them.</li>
       </ul>
       <p>The active tool is marked with an accent rim.</p>
     </section>
@@ -247,156 +258,147 @@
     <section id="edit">
       <h2>Edit Tools</h2>
       <ul>
-        <li><strong>Select (V)</strong> – click a form to select it. Hold <kbd>Shift</kbd> while clicking to add or remove forms, or use <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> to select all visible, unlocked forms. Drag the selection to move; drag a corner to scale from the opposite corner (hold <kbd>Alt</kbd> to scale from the centre); drag the round handle to rotate (hold <kbd>Shift</kbd> for 15° steps). Arrow keys nudge. The Selection panel in the inspector duplicates, deletes, and moves the selected forms forward or back within their own layers. Each group transform, duplicate or delete is one undo step. A scaled form keeps its new size; the physics treats it as the form's natural shape. <strong>Corners:</strong> as with Illustrator's Curvature tool, double-click a point on an outline to make it a sharp corner, and double-click it again to make it smooth (the point under the cursor is ringed). Every corner keeps a small diamond marker on the canvas, so it can always be found again; Pin, Drag and this double-click snap to a corner when you click near its diamond. The Pen always draws smooth; corners are added afterwards. A corner stays sharp while the form moves, and Push or Drag can pull it into a point. Markers are hidden in Presentation Mode and never exported.</li>
-        <li><strong>Drag</strong> – pull a single point of a form; the rest follows through the physics. Also moves circles and other geometry.</li>
-        <li><strong>Push (P)</strong> – a liquify brush: drag across an edge to push it in or out, strongest at the centre of the circle. <kbd>[</kbd> and <kbd>]</kbd> change the brush size. The pushed outline becomes the form's remembered shape.</li>
-        <li><strong>Freeze</strong> – lock physics in a shape (dashed rendering). Click inside a closed form, or on an open path.</li>
-        <li><strong>Slice</strong> – click a chain segment to split the shape.</li>
-        <li><strong>Pin</strong> – fix single points in place (red target ring). Click red target ring to release point.</li>
-        <li><strong>Recolor</strong> – give an existing form the current colour. Pick a colour or a palette swatch in Shape Settings, then click the shape. Works on imported shapes too, and undo restores the previous colour.</li>
-        <li><strong>Delete</strong> – click a line, particle, blob or guide to erase it, or drag a lasso around several. Locked and hidden layers are left alone.</li>
+        <li><strong>Select (V)</strong> – click a form to select it, <kbd>Shift</kbd>-click to toggle forms, or <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> for all visible unlocked forms. Drag moves (hold <kbd>Alt</kbd> to suspend <strong>Magnet</strong> snapping); corners scale (<kbd>Alt</kbd>: from centre); the round handle rotates (<kbd>Shift</kbd>: 15° steps). Double-click an outline point to switch between a sharp corner and a smooth point.</li>
+        <li><strong>Selection</strong> offers Duplicate, Delete and Restore shape. Open <strong>Align &amp; arrange</strong> for alignment relative to the selection or canvas, stacking order within a layer, and placing two or more selected forms in a grid.</li>
+        <li><strong>Drag (A)</strong> – pull individual points on soft forms or reposition Hard Geometry guides.</li>
+        <li><strong>Push (P)</strong> – a soft liquify brush (<kbd>[</kbd> and <kbd>]</kbd> resize). The pushed outline becomes the form's remembered shape.</li>
+        <li><strong>Freeze (S)</strong> – lock physics in a form (dashed rendering) without changing opacity.</li>
+        <li><strong>Slice (Z)</strong> – split a chain at the clicked segment.</li>
+        <li><strong>Pin (D)</strong> – anchor single contour points in space (click red ring to release).</li>
+        <li><strong>Recolor (C)</strong> – choose a colour from the floating colour wheel or pick a swatch from the palette loaded in Colour &amp; appearance. Click a form to apply it. Each recolour can be undone.</li>
+        <li><strong>Delete (X)</strong> – click a line, particle, blob or guide, or drag a lasso around several.</li>
       </ul>
-      <p>Only one edit mode may be active at a time. <strong>Undo</strong> (⎌ or <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd>) reverses deletes, moves, scaling, pushes, imports and chance drops as well as new shapes.</p>
+      <p>Only one edit mode may be active at a time. Expand <strong>History</strong> in the Inspector to review and rewind recent steps.</p>
     </section>
 
     <section id="shape">
-      <h2>Shape Settings</h2>
+      <h2>Pen settings and colour</h2>
+      <p>Select <strong>Pen</strong> or press <kbd>Q</kbd> to open Pen settings alongside the canvas. Open <strong>New form properties</strong> to set defaults for opacity, mass, air resistance, and gravity influence.</p>
       <ul>
         <li><strong>Color</strong> – sets stroke/fill color.</li>
-        <li><strong>Size</strong> – sets the base radius used for new paths and particles.</li>
-        <li><strong>Smoothing</strong> – how much hand tremor is taken out of a Pen stroke when you lift the pen. 0% keeps every wobble; the stroke's point density is unchanged either way.</li>
-        <li><strong>Palette</strong> – load a <code>hansketch.color</code> export and click a swatch to use it.</li>
+        <li><strong>Draw size</strong> – sets the base point radius for new marks. The global Point size dial also scales points in shapes already on the canvas.</li>
+        <li><strong>Smoothing</strong> – how much hand tremor is smoothed from a Pen stroke on release (0% keeps every detail).</li>
+        <li><strong>Colour &amp; appearance (🎨)</strong> – set drawing and paper colours or load a <code>hansketch.color</code> palette. The palette also supplies swatches for relief shadows.</li>
       </ul>
     </section>
 
     <section id="presets">
       <h2>Preset Library</h2>
-      <p>Open <strong>Presets</strong> from the title bar to add a starting study to the active layer. Search by name or description, then filter by category. Built-ins include circle/blob grids, Blob Face, Organic Garden, Gesture Ribbons, Hollow Seed, and Orbit Field. The procedural studies fit the current canvas and use the active palette when one is loaded. The <strong>Organic</strong> and <strong>Geometric</strong> categories come from the shape library — JSON outlines shipped alongside the app — and are fitted to the canvas without changing your physics dials.</p>
-      <p><strong>Save current</strong> stores the current chains and circles in this browser only. Saved cards can be deleted individually with × or all at once with <strong>Clear saved</strong>. Applying a saved preset aspect-fits it to the current canvas and resets its velocities; it does not alter the source scene or upload anything.</p>
+      <p>Open <strong>Presets</strong> in the title bar to insert a starting study onto the active layer. Filter by name or category (<em>Forms</em>, <em>Arrangements</em>, <em>Characters</em>, <em>Gesture</em>, <em>Topology</em>, <em>Organic</em>, <em>Geometric</em>, or <em>Saved by me</em>). Organic presets include biomorphic relief silhouettes inspired by Hans Arp alongside geometric solids, fitted cleanly without resetting your physics dials.</p>
+      <p><strong>Save current</strong> stores the scene locally in this browser; cards can be removed individually or cleared together.</p>
     </section>
 
     <section id="sliders">
-      <h2>Physics Dials</h2>
-      <p><strong>Material</strong> (Inflation, Stiffness, Shape Memory) and <strong>Motion</strong> (Chaos, Speed) sit on the bar. <strong>Advanced</strong> folds away and holds Blob Size, Spacing and Bounce — the three you usually set once and leave. Bounce is the material’s springiness, not its rate: Speed changes how fast the same motion plays, Bounce changes whether a form settles or keeps trembling.</p>
+      <h2>Physics Dials &amp; Environment</h2>
+      <p>The physics bar changes the whole sketch. Select a form to open <strong>Form properties</strong> for its opacity, mass, air resistance, and gravity influence.</p>
       <table>
-        <thead><tr><th>Slider</th><th>Description</th></tr></thead>
+        <thead><tr><th>Group · Control</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>Blob Size</td><td>Changes vertex size, point spacing, and spring rest length, so existing forms can re-shape.</td></tr>
-          <tr><td>Bounce</td><td>Controls how much motion carries over from frame to frame. High keeps forms trembling; low lets them settle.</td></tr>
-          <tr><td>Inflation</td><td>Internal pressure that pushes closed forms outward; open paths are unaffected.</td></tr>
-          <tr><td>Stiffness</td><td>Spring strength that pulls vertices back toward their rest spacing.</td></tr>
-          <tr><td>Spacing</td><td>Repulsion strength that keeps points and forms from overlapping.</td></tr>
-          <tr><td>Chaos</td><td>An ambient noise field that pushes every vertex around, with a gentle pull back toward the centre. 0 is off.</td></tr>
-          <tr><td>Speed</td><td>How fast the simulation plays. 50% is real time; forms behave the same at any speed.</td></tr>
+          <tr><td>Shape · Stiffness</td><td>Higher values make the outline harder to stretch by pulling neighbouring points toward their usual distance.</td></tr>
+          <tr><td>Shape · Inflation</td><td>Adds outward pressure inside closed forms. Works even when Stiffness is low.</td></tr>
+          <tr><td>Shape · Point size</td><td>Scales contour points and changes the distance their springs pull toward. <kbd>Alt</kbd>-wheel adjusts it on the canvas.</td></tr>
+          <tr><td>Shape · Shape Memory</td><td>Slowly pulls a closed form toward its current remembered outline. Push and Scale update that outline. <strong>Restore shape</strong> in Selection brings back the earlier contour while keeping pinned points anchored.</td></tr>
+          <tr><td>Shape · Self-intersection → hole</td><td>Turns a nested self-crossing into one stable inner hole per closed form.</td></tr>
+          <tr><td>Motion · Speed</td><td>Sets the pace of the simulation. At 50% it runs at its normal pace. Press <kbd>Space</kbd> to pause or resume.</td></tr>
+          <tr><td>Motion · Motion retention</td><td>Higher values keep forms moving longer after a push. At 0% the simulation stops.</td></tr>
+          <tr><td>Motion · Drift</td><td>Adds wandering pushes in changing directions. At 0% the drift is off.</td></tr>
+          <tr><td>Motion · Repulsion</td><td>Sets how strongly nearby outlines and folds push each other apart.</td></tr>
+          <tr><td>Environment · Gravity &amp; Wind</td><td>Find <strong>Gravity on</strong>, strength, fall direction (90° down, 0° right), and horizontal wind together. Wind moves forms with air resistance. <kbd>G</kbd> toggles gravity.</td></tr>
         </tbody>
       </table>
+      <p>Older release notes use Bounce for Motion retention, Chaos for Drift, Blob Size for Point size, and Spacing for Repulsion.</p>
     </section>
 
     <section id="canvas">
-      <h2>Canvas Controls</h2>
+      <h2>Canvas &amp; View Controls</h2>
       <ul>
-        <li><strong>Appearance (🎨)</strong> – choose outline, fill, background, and stroke settings.</li>
-        <li><strong>Spacing</strong> – choose no, normal, or high repulsion between forms.</li>
-        <li><strong>Undo (⎌)</strong> – reverses the last edit (<kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd>).</li>
-        <li><strong>Topology</strong> – enable Self-intersection → hole for nested inner rings.</li>
-        <li><strong>Edit → Reset Settings</strong> – restores physics, drawing and appearance defaults while keeping artwork, layers, palette and paper size. Undo restores the previous settings.</li>
+        <li><strong>View Bar (top-left of sheet)</strong> – <strong>−</strong>, zoom %, <strong>+</strong>, <strong>Fit (<kbd>0</kbd>)</strong>, <strong>Pan</strong> (middle-drag or iPad pinch), <strong>Grid (<kbd>Cmd/Ctrl</kbd>+<kbd>'</kbd>)</strong>, and <strong>Magnet (<kbd>M</kbd>)</strong> to snap dragged selections to the grid, sheet center axes, and sibling forms.</li>
+        <li><strong>Colour &amp; appearance (🎨)</strong> opens drawing and paper colours and the palette. <strong>Form style</strong> controls fill, outline and traveling segments with a live preview. <strong>Canvas &amp; paper</strong> holds the grid and paper dimensions. Use <strong>Apply size</strong> to resize the canvas. <strong>File → Canvas settings…</strong> opens the same section.</li>
+        <li><strong>Edit → Reset Settings</strong> – resets physics, drawing, and appearance dials while preserving artwork, layers, palette, and paper size.</li>
         <li><strong>Clear Canvas (🗑️)</strong> – clears the scene after confirmation.</li>
-        <li><strong>Shape + Motion</strong> – open Binding Studio to map an extracted shape to a continuous motion clip.</li>
+        <li><strong>Studio → Binding Studio</strong> – pair extracted silhouettes with motion clips.</li>
       </ul>
     </section>
-    <section id="shortcuts">
-      <h2>Keyboard</h2>
+
+    <section id="nature">
+      <h2>Nature Lab &amp; Case Studies</h2>
+      <p>Choose <strong>Studio → Nature Lab</strong> to add ready-made studies (<em>Falling · without air</em>, <em>Falling · with air</em>, <em>Elasticity &amp; pressure</em>, <em>Differential contour growth</em>, <em>Pigment stains</em>) or apply study presets to your own forms. Pigment stains use the sketch’s current forces. Their opacity can be adjusted independently of their motion.</p>
       <ul>
-        <li><kbd>Q</kbd> Pen · <kbd>E</kbd> Circle · <kbd>T</kbd> Rectangle · <kbd>Y</kbd> Triangle · <kbd>R</kbd> Particles</li>
-        <li><kbd>V</kbd> Select · <kbd>A</kbd> Drag · <kbd>P</kbd> Push · <kbd>S</kbd> Freeze · <kbd>D</kbd> Pin · <kbd>C</kbd> Recolor · <kbd>Z</kbd> Slice · <kbd>X</kbd> Delete</li>
-        <li><kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> Undo · <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> Select all visible, unlocked forms · <kbd>Shift</kbd>-click add/remove a form</li>
-        <li>With a selection: <kbd>Cmd/Ctrl</kbd>+<kbd>D</kbd> duplicate · <kbd>Backspace</kbd> delete · arrows nudge (<kbd>Shift</kbd> ×10) · <kbd>Esc</kbd> deselect</li>
-        <li>Push brush: <kbd>[</kbd> smaller · <kbd>]</kbd> larger</li>
-        <li><kbd>Mouse‑Wheel</kbd> over canvas / slider – adjust Blob Size smoothly.</li>
-        <li><kbd>Space</kbd> – physics on / off. A badge on the canvas shows when it is off (click it to resume); no dial moves. If every visible layer is set to stay still (◇ — for example a placed artwork), the badge offers to let them move.</li>
+        <li><strong>Pause earlier study layers</strong> (checked by default) automatically pauses physics on previous <code>Study · </code> layers so sequential experiments never collide.</li>
+        <li><strong>Apply to selected</strong> transfers the selected study's gravity, drag, elasticity, growth, or stain rules to the currently selected forms (one Undo restores everything).</li>
+        <li>Read the <a href="case-studies.html">Case Studies Guide (DE / EN)</a> for tested slider combinations, incompatible force extremes, and Q&amp;A.</li>
       </ul>
-    </section>
-    <section id="file">
-      <h2>File &amp; Export</h2>
-      <h3>File Menu</h3>
-      <ul>
-        <li><strong>Autosave</strong> – the sketch and all its settings (background colour included) are kept in this browser and reopened on your next visit. It is a safety net, not a file: use Save to keep or share a sketch.</li>
-        <li>New Sketch – clears the autosaved sketch and starts again with default settings.</li>
-        <li>Save Blobs – saves shapes + settings (including layers) to JSON.</li>
-        <li>Load Blobs – import shapes + settings from JSON.</li>
-        <li>Import SVG – open an Illustrator SVG. Top-level groups become layers,
-            per-shape fill colours are kept, and hidden groups arrive hidden.
-            Imported layers start with physics off so the artwork matches the
-            source file; switch a layer's physics on when you want it to move. You can also drop an SVG straight onto the canvas.</li>
-        <li><strong>Digitise an Artwork…</strong> – opens Shape Extractor in Composition mode. Its <em>Open in HanSketch</em> button sends the digitised artwork back here without a file; a dialog with a preview then asks how to place it (a new sketch in the artwork's proportions or added to this one, the artwork's ground as background, flat colour, Relief Shadow, physics). Each plane becomes a layer. A composition SVG imported or dropped here opens the same dialog.</li>
-      </ul>
-      <h3>Paper size</h3>
-      <p>New sketches start at <strong>A3 portrait (297 × 420 mm), 300 dpi</strong>: TIFF and JPG exports are 3508 × 4961 pixels. In <strong>Appearance → Canvas Size</strong>, choose A3 or A2 in either orientation, or enter a custom size. A2 portrait (420 × 594 mm) exports at 4961 × 7016 pixels at 300 dpi. The live canvas uses a smaller working resolution; export size and paper proportions are preserved. Existing saved sketches keep their own size.</p>
-      <h3>Export Menu</h3>
-      <ul>
-        <li><strong>SVG</strong> – editable vector groups for every layer; hidden layers retain their hidden state.</li>
-        <li><strong>JPG</strong> – full-colour raster at the chosen paper size and DPI. Pixel-native sketches keep the existing 2000-pixel long-edge export.</li>
-        <li><strong>TIFF</strong> – lossless, uncompressed 8-bit RGB, with the chosen DPI stored in the file. A3 and A2 at 300 dpi work without reducing the paper size.</li>
-        <li><strong>PDF · artwork</strong> – one page at the exact paper size. Contours, holes, outlines and particles remain vector; soft relief shadows use lossless images at the chosen print resolution.</li>
-        <li><strong>PDF · all layers for screen printing</strong> – one named, black-on-white vector page per layer, bottom first, including hidden and locked layers. Every page has the same paper size and alignment; background colour and relief shadows are omitted. The current fill/outline style is kept. Arrange one printing ink per layer when preparing separations; this exports layers, not automatic colour separations or halftones. Print at 100% / Actual Size.</li>
-        <li><strong>Background Color</strong> – artwork exports use the canvas background when on, or white when off (SVG omits its backdrop).</li>
-        <li>JPG, TIFF and artwork PDF include visible layers only. SVG and the screen-print PDF retain every layer.</li>
-      </ul>
-      <p>Exported SVGs write one group per layer, named the way Illustrator names
-         its own, so opening the file in Illustrator reconstructs the layers.</p>
     </section>
 
     <section id="layers">
-      <h2>Layers</h2>
+      <h2>Layers &amp; History</h2>
       <ul>
-        <li>New shapes are drawn onto the highlighted layer. Click a layer to make it active.</li>
-        <li>Double-click a layer name to rename it. Names carry through to SVG export.</li>
-        <li><strong>◉ / ○</strong> – show or hide the layer. Hidden layers cannot be picked.</li>
-        <li><strong>🔓 / 🔒</strong> – lock the layer. Locked shapes cannot be dragged, pinned, frozen, sliced or deleted.</li>
-        <li><strong>◈ / ◇</strong> – per-layer physics. Switch it off to hold a layer perfectly
-            still while the rest of the canvas keeps moving — useful for crisp geometric shapes.</li>
-        <li><strong>▲</strong> – move the layer up one step. The top of the list draws last.</li>
+        <li>New forms belong to the highlighted layer; double-click a layer name to rename it.</li>
+        <li><strong>◉ / ○</strong> – show or hide a layer. Hidden layers cannot be picked.</li>
+        <li><strong>🔓 / 🔒</strong> – lock or unlock editing on a layer.</li>
+        <li><strong>◈ / ◇</strong> – toggle per-layer physics independently of visibility.</li>
+        <li><strong>▲</strong> – raise a layer one step. Particles and closed/open shapes strictly obey this layer draw order on screen and in SVG/JPG/TIFF/PDF exports.</li>
+        <li><strong>History</strong> – expand History at the bottom of the Inspector. Clicking a step undoes that step and every step after it.</li>
       </ul>
     </section>
+
     <section id="shadow">
       <h2>Relief Shadow</h2>
-      <p>Tick <strong>Layers cast shadows</strong> in the inspector and every layer casts one soft shadow onto the layers below it, like the cut planes of a painted wood relief. Forms on the same layer are one plane, so their shadows merge rather than darken where they overlap. Distance, Angle, Softness, Spread, Opacity and Colour update live and are saved with the sketch. Put forms on separate layers to lift them off one another. Particles cast no shadow. Load a palette from Color Extractor in Shape Settings, then choose one of its swatches under Relief Shadow → Colour. The colour picker and palette stay in sync; Opacity controls how it blends with the paper.</p>
+      <p>Open <strong>Layers → Relief shadow</strong> and enable <strong>Layers cast shadows</strong>. Each layer casts one combined shadow onto the layers beneath it. Tune Distance, Angle, Softness, <strong>Spread</strong>, Opacity, and Colour live, including palette swatches. Particles cast no shadow.</p>
     </section>
 
     <section id="chance">
       <h2>Laws of Chance</h2>
-      <p>After Arp's collages arranged "according to the laws of chance" (1916–17), for which he let torn paper fall onto a sheet and glued it where it landed. Open <strong>Chance</strong> in the title bar, choose how many pieces, which forms (torn paper squares, the organic library forms, or both) and their size, then <strong>Drop</strong>. The pieces fall one after another onto a new layer, at random positions, turns and sizes, in your palette's colours (or a default set). The layer's physics is off unless you tick <em>Let them settle</em>, so the pieces stay where chance put them. <strong>Drop again</strong> takes the last drop back and rolls again; Undo removes a drop in one step.</p>
+      <p>Open <strong>Studio → Laws of Chance</strong> to try an exercise inspired by Arp's 1916–17 chance collages. Choose how many torn squares or library shapes to use and set their size. <strong>Drop</strong> adds them to a dedicated layer. Enable <em>Let them settle</em> to give the pieces physics.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard Shortcuts</h2>
+      <ul>
+        <li><strong>Soft Forms:</strong> <kbd>Q</kbd> Pen · <kbd>E</kbd> Soft Circle · <kbd>T</kbd> Soft Rectangle · <kbd>Y</kbd> Soft Triangle · <kbd>R</kbd> Particles</li>
+        <li><strong>Hard Geometry:</strong> <kbd>Shift</kbd>+<kbd>Q</kbd> Hard Pen · <kbd>Shift</kbd>+<kbd>E</kbd> Hard Circle · <kbd>Shift</kbd>+<kbd>T</kbd> Hard Rectangle · <kbd>Shift</kbd>+<kbd>Y</kbd> Hard Triangle</li>
+        <li><strong>Edit Tools:</strong> <kbd>V</kbd> Select · <kbd>A</kbd> Drag · <kbd>P</kbd> Push · <kbd>S</kbd> Freeze · <kbd>D</kbd> Pin · <kbd>C</kbd> Recolor · <kbd>Z</kbd> Slice · <kbd>X</kbd> Delete</li>
+        <li><strong>Forces, View &amp; Snap:</strong> <kbd>Space</kbd> Physics on / off · <kbd>G</kbd> Gravity · <kbd>M</kbd> Magnet · <kbd>H</kbd> Guided Tour · <kbd>+</kbd>/<kbd>-</kbd> Zoom · <kbd>0</kbd> Fit sheet · <kbd>Cmd/Ctrl</kbd>+<kbd>'</kbd> Grid · <kbd>Mouse-Wheel</kbd> Zoom (<kbd>Alt</kbd>+Wheel: Blob Size)</li>
+        <li><strong>Selection &amp; File:</strong> <kbd>Cmd/Ctrl</kbd>+<kbd>S</kbd> Save JSON · <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> Undo · <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> Select all · <kbd>Cmd/Ctrl</kbd>+<kbd>D</kbd> Duplicate · <kbd>Backspace</kbd>/<kbd>Del</kbd> Delete · Arrows nudge (<kbd>Shift</kbd> ×10) · Hold <kbd>Alt</kbd> while dragging to suspend Magnet · <kbd>[</kbd>/<kbd>]</kbd> Push brush · <kbd>Esc</kbd> Deselect / cancel tool</li>
+      </ul>
+    </section>
+
+    <section id="file">
+      <h2>File &amp; Export</h2>
+      <h3>File Menu</h3>
+      <ul>
+        <li><strong>Autosave</strong> – restores the current scene and settings automatically in this browser; use Save Blobs (JSON) for permanent files.</li>
+        <li><strong>New Sketch</strong> – clears browser autosave and resets defaults.</li>
+        <li><strong>Save / Load Blobs (JSON)</strong> – full editable scene exchange including chains, layers, Hard Geometry, forces, and dials.</li>
+        <li><strong>Import SVG</strong> – preserves top-level groups as paused layers (drop directly onto canvas or import via File).</li>
+        <li><strong>Digitise an Artwork…</strong> – launches Shape Extractor Composition mode and opens the returned SVG planes cleanly.</li>
+      </ul>
+      <h3>Paper size</h3>
+      <p>New sketches start at <strong>A3 portrait (297 × 420 mm), 300 dpi</strong> (3508 × 4961 px). Configure A3, A2, A4, Letter, or custom sizes under <strong>Colour &amp; appearance → Canvas &amp; paper</strong>.</p>
+      <h3>Export Menu</h3>
+      <ul>
+        <li><strong>SVG</strong> – editable Illustrator-friendly layer groups, outlines, fills, and shadow filters.</li>
+        <li><strong>JPG / TIFF</strong> – full-color raster renders at print DPI with unified layer relief shadows.</li>
+        <li><strong>PDF · artwork</strong> – vector contours, holes, outlines, and particles at exact paper dimensions with lossless print-resolution shadow images.</li>
+        <li><strong>PDF · all layers for screen printing</strong> – one black-on-white vector page per layer (including hidden/locked layers) for registration.</li>
+        <li><strong>Record animation / Filmstrip</strong> – live MP4/WebM capture and interval SVG/WebM time-lapse.</li>
+      </ul>
     </section>
 
     <section id="requirements">
-      <h2>System Requirements</h2>
-      <h3>Hardware</h3>
+      <h2>System Requirements</h2>
       <ul>
-        <li><strong>Desktop / Laptop (recommended)</strong> – any CPU from 2013‑onward with an
-            integrated or discrete GPU that supports OpenGL 2.1 / WebGL 1.0.</li>
-        <li><strong>iPad</strong> – Supported with the touch-friendly overlay layout; iPhone is not supported.</li>
-      </ul>
-
-      <h3>Software</h3>
-      <ul>
-        <li><strong>Browsers</strong> – Chrome 49+, Firefox 44+, Edge 79+, Safari 11+ with WebGL enabled.</li>
-        <li><strong>OS</strong> – Windows 7+, macOS 10.11+, Linux distros with Mesa 11+ drivers.</li>
-      </ul>
-
-      <h3>Performance Tips</h3>
-      <ul>
-        <li>Lower <em>Blob Size</em> or <em>Speed</em> on older integrated GPUs.</li>
-        <li>Press <kbd>Space</kbd> to switch physics off when previewing static artwork.</li>
-        <li>Laptop users: disable high‑DPI rendering by setting browser zoom to 100 % for extra FPS.</li>
+        <li><strong>Desktop / Laptop (recommended)</strong> – modern Chrome, Firefox, Edge, or Safari with WebGL enabled.</li>
+        <li><strong>iPad</strong> – touch-optimized collapsible panel layout with two-finger Pan/Zoom; smartphones are not supported.</li>
       </ul>
     </section>
+
     <section id="troubleshooting">
       <h2>Troubleshooting</h2>
       <ul>
-        <li><strong>No drawing?</strong> Ensure WebGL is enabled in your browser.</li>
-        <li><strong>Red glow won’t go away?</strong> Click the active Edit‑Tool icon again to exit edit mode.</li>
-        <li><strong>Slow performance?</strong> Lower Blob Size or Speed, or press <kbd>Space</kbd> to switch physics off for a moment.</li>
-        <li><strong>Mobile warning?</strong> App requires a desktop browser.</li>
+        <li><strong>Nothing moves?</strong> Check if <kbd>Space</kbd> paused physics, verify the layer icon shows ◈ rather than ◇, and make sure the form is not Frozen.</li>
+        <li><strong>Want to reset a stretched contour?</strong> Switch to <strong>Select (V)</strong>, select the form, and click <strong>Restore shape</strong>.</li>
+        <li><strong>Particles ignore Wind?</strong> Verify Wind (horizontal) is non-zero under Environment and Form properties → Air resistance is above 0.</li>
       </ul>
     </section>
   </main>
