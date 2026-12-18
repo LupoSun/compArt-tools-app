@@ -201,7 +201,7 @@
             <li><a href="#edit">Edit Tools</a></li>
             <li><a href="#shape">Pen settings and colour</a></li>
             <li><a href="#presets">Preset Library</a></li>
-            <li><a href="#sliders">Physics Dials &amp; Environment</a></li>
+            <li><a href="#sliders">Physics controls</a></li>
             <li><a href="#canvas">Canvas &amp; View Controls</a></li>
           </ul>
         </li>
@@ -229,12 +229,14 @@
 
     <section id="interface">
       <h2>Interface</h2>
+      <p>New sketches start with the Pen active and physics paused. Click <strong>Play</strong> under Layers or press <kbd>Space</kbd>. Reopened scenes remember the pause state.</p>
+      <p>Try <strong>Studio → Starting points</strong> for falling paper, biomorphic drift, a three-layer relief, circles on triangles, blocks on paths or settling particles. Each adds layers and sets Playback to Active layer. Existing guides and fields still apply. Undo removes the study and restores settings. <strong>Still drawing</strong> keeps your artwork and pauses the Pen workspace with the shape and force dials at zero.</p>
       <ul>
-        <li><strong>Tool rail (left)</strong> – Soft Forms (Pen, Circle, Rectangle, Triangle, Particles), Hard Geometry barriers (including Hard Pen), Force Tools (attractor/repulsor), Edit Tools, and Canvas actions.</li>
+        <li><strong>Tool rail (left)</strong> – Soft Forms (Pen, Circle, Rectangle, Triangle, Polygon, Particles), Hard Geometry barriers (including Hard Pen), Force Tools (attractor/repulsor), Edit Tools, and Canvas actions.</li>
         <li><strong>Canvas stage (center)</strong> – the artboard scales cleanly while keeping print dimensions and provides quick View Bar controls (<code>−</code>, Zoom %, <code>+</code>, <code>Fit</code>, <code>Pan</code>, <code>Grid</code>, and <code>Magnet</code>).</li>
-        <li><strong>Physics bar (bottom)</strong> – <strong>Shape</strong> includes Point size. <strong>Motion</strong> includes Repulsion. Open <strong>Environment</strong> for gravity and wind.</li>
+        <li><strong>Physics bar (bottom)</strong> – <strong>Shape</strong> includes Point size. <strong>Motion</strong> includes Repulsion. Use <strong>Currents</strong> for Drift, Swirl and Wind. Expand <strong>Gravity</strong> to set how forms fall.</li>
         <li><strong>Inspector (right)</strong> – Layers and relief shadows, Selection actions, and History.</li>
-        <li><strong>Studio menu</strong> – opens Nature Lab, Binding Studio, and Laws of Chance. Use <strong>Export → Record animation…</strong> to open recording controls beside the canvas.</li>
+        <li><strong>Studio menu</strong> – opens Starting points, Force Tools, Nature Lab, Binding Studio and Laws of Chance. Use <strong>Export → Record animation…</strong> to open recording controls beside the canvas.</li>
       </ul>
     </section>
 
@@ -245,14 +247,17 @@
         <li><strong>Pen (Q)</strong> – click-drag to draw. A tap drops one particle. Returning near the start closes a blob. <strong>Smoothing</strong> in the floating Pen settings controls how much the stroke is smoothed on release.</li>
         <li><strong>Soft Circle (E)</strong> – drag to draw an unpinned circular contour that stays round while responding naturally to Gravity and other forces.</li>
         <li><strong>Soft Rectangle (T) / Triangle (Y)</strong> – drag to create freely moving shapes with flexible edges and sharp corners. Point spacing adapts to Point size, as with Soft Circle. Use Pin to anchor a point.</li>
+        <li><strong>Soft Polygon</strong> – choose 3 to 24 sides and drag from the centre to set the radius and angle.</li>
         <li><strong>Particles (R)</strong> – hold to emit loose droplets. Particles begin with light air resistance (<code>0.4</code> unless overridden under Pen settings → New form properties) so <strong>Wind</strong> moves them right away, and draw strictly in layer order across WebGL and exports.</li>
       </ul>
       <h3>Hard Geometry (solid molding guides, never exported)</h3>
       <ul>
         <li><strong>Hard Pen (Shift+Q)</strong> – draw custom rigid open barriers directly onto the canvas.</li>
-        <li><strong>Hard Circle (Shift+E) / Rectangle (Shift+T) / Triangle (Shift+Y)</strong> – fixed non-overlapping obstacles. Living soft forms deflect and slide smoothly around their boundaries without passing through. Use <strong>Drag</strong> to move or <strong>Delete</strong> to remove them.</li>
+        <li><strong>Hard Circle (Shift+E) / Rectangle (Shift+T) / Triangle (Shift+Y)</strong> – fixed obstacles. During Play, a soft blob can bend around a triangle tip. Contact checks include the curve between points. Pinned points stay fixed. Use <strong>Drag</strong> to move or <strong>Delete</strong> to remove them.</li>
       </ul>
-      <p>The active tool is marked with an accent rim.</p>
+      <h3>Studio → Force Tools</h3>
+      <p>Choose a path, then click <strong>Attractor</strong> to pull or <strong>Repulsor</strong> to push. Drag to draw. With one form selected, choose <strong>Selection</strong> to copy its outline. Choose a numbered field in Path to edit it. Double-clicking a form outside Select converts it into a field and removes the original. Undo restores it.</p>
+      <p>Reach is a percentage of the shorter page dimension. The nearest active field in reach acts on each point. Strength falls linearly to zero at that distance. New fields use their own Strength control. Set it to zero for a barrier alone. Motion retention controls coasting. A field allows crossing unless <strong>Solid boundary</strong> adds a two-sided barrier. Very fast or widely spaced points can still cross. Freeze holds forms in place.</p>
     </section>
 
     <section id="edit">
@@ -261,8 +266,8 @@
         <li><strong>Select (V)</strong> – click a form to select it, <kbd>Shift</kbd>-click to toggle forms, or <kbd>Cmd/Ctrl</kbd>+<kbd>A</kbd> for all visible unlocked forms. Drag moves (hold <kbd>Alt</kbd> to suspend <strong>Magnet</strong> snapping); corners scale (<kbd>Alt</kbd>: from centre); the round handle rotates (<kbd>Shift</kbd>: 15° steps). Double-click an outline point to switch between a sharp corner and a smooth point.</li>
         <li><strong>Selection</strong> in the Inspector offers Duplicate, Delete and Restore shape.</li>
         <li><strong>Align &amp; arrange</strong> – the last button under Edit Tools. It turns Select on and opens a floating panel. One selected form aligns to the canvas; two or more align to their shared bounds. The panel also sets stacking order within a layer and places two or more selected forms in a grid.</li>
-        <li><strong>Drag (A)</strong> – pull individual points on soft forms or reposition Hard Geometry guides.</li>
-        <li><strong>Push (P)</strong> – a soft liquify brush (<kbd>[</kbd> and <kbd>]</kbd> resize). The pushed outline becomes the form's remembered shape.</li>
+        <li><strong>Drag (A)</strong> – press Play and tug an edge. Biomorphic contours bend across a short arc. Classic contours move at the point you grab. Drag also repositions Hard Geometry guides.</li>
+        <li><strong>Push (P)</strong> – choose <strong>Pull a lobe</strong> to reshape one outline, even while paused. Drag out for a bulge or in for a hollow. Increase Radius (<kbd>[</kbd> / <kbd>]</kbd>) to spread the pull over a longer arc. Strength controls how far the edge follows. <strong>Brush</strong> moves nearby edges together. Both modes update the remembered shape.</li>
         <li><strong>Freeze (S)</strong> – lock physics in a form (dashed rendering) without changing opacity.</li>
         <li><strong>Slice (Z)</strong> – split a chain at the clicked segment.</li>
         <li><strong>Pin (D)</strong> – anchor single contour points in space (click red ring to release).</li>
@@ -278,20 +283,24 @@
       <p>Select <strong>Pen</strong> or press <kbd>Q</kbd> to open Pen settings alongside the canvas. Open <strong>New form properties</strong> to set defaults for opacity, mass, air resistance, and gravity influence.</p>
       <ul>
         <li><strong>Color</strong> – sets stroke/fill color.</li>
-        <li><strong>Draw size</strong> – sets the base point radius for new marks. The global Point size dial also scales points in shapes already on the canvas.</li>
-        <li><strong>Smoothing</strong> – how much hand tremor is smoothed from a Pen stroke on release (0% keeps every detail).</li>
+        <li><strong>Draw size</strong> – sets the base point radius for new marks. Point size scales existing marks on checked layers.</li>
+        <li><strong>Smoothing</strong> – higher values remove more small bends. At 0% the smoothing filter is off.</li>
+        <li><strong>Biomorphic contours</strong> – approach the start of a loop to preview the silhouette. Even spacing helps a quick stroke and a slow stroke move alike. Switch off for classic Pen spacing. In Select, the same switch changes how existing closed forms move.</li>
+        <li><strong>Spring back</strong> – controls how strongly a soft contour returns to its remembered shape. At 0% the other forces still act. Turn on Shape Memory. If gravity is on, clear <strong>Keep shape in gravity</strong> to let free Card and Paper forms bend.</li>
         <li><strong>Colour &amp; appearance</strong> (palette button under Canvas) – set drawing and paper colours or load a <code>hansketch.color</code> palette. The palette also supplies swatches for relief shadows.</li>
       </ul>
     </section>
 
     <section id="presets">
       <h2>Preset Library</h2>
-      <p>Open <strong>Presets</strong> in the title bar to insert a starting study onto the active layer. The library opens on the newest collection, <em>New · Arp-inspired</em>: four biomorphic relief silhouettes inspired by Hans Arp. Filter by name or switch the category to <em>All forms</em>, <em>Forms</em>, <em>Arrangements</em>, <em>Characters</em>, <em>Gesture</em>, <em>Topology</em>, <em>Organic</em>, <em>Geometric</em>, or <em>Saved by me</em>. Library shapes are fitted cleanly without resetting your physics dials.</p>
+      <p>Open <strong>Presets</strong> in the title bar to insert a starting study onto the active layer. The library opens on the newest collection, <em>New · Arp-inspired</em>: seven silhouettes including Paper Fold, River Hand and Seed Figure. Filter by name or switch the category to <em>All forms</em>, <em>Forms</em>, <em>Arrangements</em>, <em>Characters</em>, <em>Gesture</em>, <em>Topology</em>, <em>Organic</em>, <em>Geometric</em>, or <em>Saved by me</em>. Library shapes are fitted cleanly without resetting your physics dials.</p>
       <p><strong>Save current</strong> stores the scene locally in this browser; cards can be removed individually or cleared together.</p>
     </section>
 
     <section id="sliders">
-      <h2>Physics Dials &amp; Environment</h2>
+      <h2>Physics controls</h2>
+      <p><strong>Keep shape in gravity</strong> lets free closed shapes roll and slide as one piece. The calculation treats holes and indentations as filled. Pinned, growing and motion-bound forms keep their flexible contours. Older scenes can opt in under Form properties. Hard Geometry supplies fixed obstacles.</p>
+      <p>Choose Card, Paper, Water-like, Paint-like or Honey-like. Under <strong>Flow &amp; contact</strong>, Density multiplies mass and Contact friction slows sliding. On soft closed forms, Viscosity smooths local velocity differences, Surface tension rounds the outline and Area resistance pushes back against changes in area. These artistic approximations do not model mixing, buoyancy or liquid volume.</p>
       <p>The physics bar changes the whole sketch. Select a form to open <strong>Form properties</strong> for its opacity, mass, air resistance, and gravity influence.</p>
       <table>
         <thead><tr><th>Group · Control</th><th>Description</th></tr></thead>
@@ -303,9 +312,11 @@
           <tr><td>Shape · Self-intersection → hole</td><td>Turns a nested self-crossing into one stable inner hole per closed form.</td></tr>
           <tr><td>Motion · Speed</td><td>Sets the pace of the simulation. At 50% it runs at its normal pace. Press <kbd>Space</kbd> to pause or resume.</td></tr>
           <tr><td>Motion · Motion retention</td><td>Higher values keep forms moving longer after a push. At 0% the simulation stops.</td></tr>
-          <tr><td>Motion · Drift</td><td>Adds wandering pushes in changing directions. At 0% the drift is off.</td></tr>
           <tr><td>Motion · Repulsion</td><td>Sets how strongly nearby outlines and folds push each other apart.</td></tr>
-          <tr><td>Environment · Gravity &amp; Wind</td><td>Find <strong>Gravity on</strong>, strength, fall direction (90° down, 0° right), and horizontal wind together. Wind moves forms with air resistance. <kbd>G</kbd> toggles gravity.</td></tr>
+          <tr><td>Currents · Drift</td><td>Forms wander in changing directions. Different parts of the page can drift different ways.</td></tr>
+          <tr><td>Currents · Swirl</td><td>Creates a clockwise current around the page centre. Set Swirl, Drift and Wind to zero for a quiet pile.</td></tr>
+          <tr><td>Currents · Wind</td><td>Slide left or right to blow forms sideways. Centre the slider to turn wind off. Only forms with air resistance respond. Try Paper or particles.</td></tr>
+          <tr><td>Gravity</td><td>Use <strong>Gravity on</strong> or <kbd>G</kbd> to toggle gravity. Set strength and fall direction (90° down, 0° right).</td></tr>
         </tbody>
       </table>
       <p>Older release notes use Bounce for Motion retention, Chaos for Drift, Blob Size for Point size, and Spacing for Repulsion.</p>
@@ -316,7 +327,7 @@
       <ul>
         <li><strong>View Bar (top-left of sheet)</strong> – <strong>−</strong>, zoom %, <strong>+</strong>, <strong>Fit (<kbd>0</kbd>)</strong>, <strong>Pan</strong> (middle-drag or iPad pinch), <strong>Grid (<kbd>Cmd/Ctrl</kbd>+<kbd>'</kbd>)</strong>, and <strong>Magnet (<kbd>M</kbd>)</strong> to snap dragged selections to the grid, sheet center axes, and sibling forms.</li>
         <li><strong>Colour &amp; appearance</strong> (palette button) opens drawing and paper colours and the palette. <strong>Form style</strong> controls fill, outline and traveling segments with a live preview. <strong>Canvas &amp; paper</strong> holds the grid and paper dimensions. Use <strong>Apply size</strong> to resize the canvas. <strong>File → Canvas settings…</strong> opens the same section.</li>
-        <li><strong>Edit → Reset Settings</strong> – resets physics, drawing, and appearance dials while preserving artwork, layers, palette, and paper size.</li>
+        <li><strong>Edit → Reset Settings</strong> – resets physics on every layer along with drawing and appearance settings while preserving artwork, layers, palette, and paper size.</li>
         <li><strong>Clear canvas</strong> (sheet button, top right) – clears the scene after confirmation.</li>
         <li><strong>Studio → Binding Studio</strong> – pair extracted silhouettes with motion clips.</li>
       </ul>
@@ -334,10 +345,13 @@
 
     <section id="layers">
       <h2>Layers &amp; History</h2>
+      <p><strong>Layers → Physics controls</strong> lets you choose which layers receive slider changes. All start checked. Use the top checkbox to select or clear all. To give one layer a stronger wind, check only that layer, then move Wind. The others keep their settings and can still move.</p>
+      <p><strong>Mixed</strong> means checked layers have different values. Moving a slider sets just that value on those layers. The sketch saves the checks and settings. <strong>+ Layer</strong> starts checked with the active layer’s values.</p>
+      <p><strong>Playback</strong> controls which forms move. Choose all enabled layers, the highlighted layer or selected forms. In <strong>Selection only</strong>, use Select to pick forms. An empty selection holds everything still. Select again after reopening a scene.</p>
       <ul>
         <li>New forms belong to the highlighted layer; double-click a layer name to rename it.</li>
         <li><strong>◉ / ○</strong> – show or hide a layer. Hidden layers cannot be picked.</li>
-        <li><strong>🔓 / 🔒</strong> – lock or unlock editing on a layer.</li>
+        <li><strong>Edit → Lock active layer</strong> protects forms from edits and movement. Uncheck the layer to protect its physics settings from slider changes.</li>
         <li><strong>◈ / ◇</strong> – toggle per-layer physics independently of visibility.</li>
         <li><strong>▲</strong> – raise a layer one step. Particles and closed/open shapes strictly obey this layer draw order on screen and in SVG/JPG/TIFF/PDF exports.</li>
         <li><strong>History</strong> – expand History at the bottom of the Inspector. Clicking a step undoes that step and every step after it.</li>
@@ -398,9 +412,9 @@
     <section id="troubleshooting">
       <h2>Troubleshooting</h2>
       <ul>
-        <li><strong>Nothing moves?</strong> Check if <kbd>Space</kbd> paused physics, verify the layer icon shows ◈ rather than ◇, and make sure the form is not Frozen.</li>
+        <li><strong>Nothing moves?</strong> Click Play. Check Playback, layer lock, ◈ switch, Freeze, Speed and Motion retention.</li>
         <li><strong>Want to reset a stretched contour?</strong> Switch to <strong>Select (V)</strong>, select the form, and click <strong>Restore shape</strong>.</li>
-        <li><strong>Particles ignore Wind?</strong> Verify Wind (horizontal) is non-zero under Environment and Form properties → Air resistance is above 0.</li>
+        <li><strong>Particles ignore Wind?</strong> Move Currents → Wind away from the centre and check that Form properties → Air resistance is above 0.</li>
       </ul>
     </section>
   </main>

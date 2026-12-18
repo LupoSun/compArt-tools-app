@@ -96,6 +96,30 @@
       "collection": "arp-inspired",
       "note": "Three-lobed organic relief form with smooth convex swells and deep bays.",
       "file": "arp-trefoil-relief.json"
+    },
+    {
+      "id": "paper-fold",
+      "name": "Paper Fold",
+      "category": "geometric",
+      "collection": "arp-inspired",
+      "note": "A paper cutout with an angled fold.",
+      "file": "paper-fold.json"
+    },
+    {
+      "id": "river-hand",
+      "name": "River Hand",
+      "category": "organic",
+      "collection": "arp-inspired",
+      "note": "A rising stem with three rounded fingers.",
+      "file": "river-hand.json"
+    },
+    {
+      "id": "seed-figure",
+      "name": "Seed Figure",
+      "category": "organic",
+      "collection": "arp-inspired",
+      "note": "A standing silhouette with an off-centre opening.",
+      "file": "seed-figure.json"
     }
   ]
 }
